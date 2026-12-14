@@ -1,89 +1,39 @@
+# Online Boutique v0.10.7, unmodified except for images: the upstream images are amd64-only,
+# so every service runs a native arm64 build of the same v0.10.7 source (loaded with `kind load`).
+# redis (redis:alpine) is already multi-arch. Probes, requests and limits are exactly upstream.
 resources:
 - upstream/kubernetes-manifests.yaml
-patches:
-# Probes: images are amd64-only and run under qemu on Apple Silicon; startup is slow.
-- target:
-    kind: Deployment
-    name: adservice|cartservice|checkoutservice|currencyservice|emailservice|frontend|paymentservice|productcatalogservice|recommendationservice|shippingservice|redis-cart
-  patch: |-
-    - op: add
-      path: /spec/template/spec/containers/0/livenessProbe/timeoutSeconds
-      value: 5
-    - op: add
-      path: /spec/template/spec/containers/0/livenessProbe/initialDelaySeconds
-      value: 60
-    - op: add
-      path: /spec/template/spec/containers/0/livenessProbe/failureThreshold
-      value: 6
-    - op: add
-      path: /spec/template/spec/containers/0/readinessProbe/timeoutSeconds
-      value: 5
-    - op: add
-      path: /spec/template/spec/containers/0/readinessProbe/failureThreshold
-      value: 6
-- target:
-    kind: Deployment
-    name: currencyservice
-  patch: |-
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/memory
-      value: 256Mi
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/cpu
-      value: 500m
-- target:
-    kind: Deployment
-    name: paymentservice
-  patch: |-
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/memory
-      value: 256Mi
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/cpu
-      value: 500m
-- target:
-    kind: Deployment
-    name: cartservice
-  patch: |-
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/memory
-      value: 256Mi
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/cpu
-      value: 500m
-- target:
-    kind: Deployment
-    name: emailservice
-  patch: |-
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/memory
-      value: 256Mi
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/cpu
-      value: 500m
-- target:
-    kind: Deployment
-    name: adservice
-  patch: |-
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/memory
-      value: 512Mi
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/cpu
-      value: 500m
-- target:
-    kind: Deployment
-    name: recommendationservice
-  patch: |-
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/memory
-      value: 450Mi
-    - op: replace
-      path: /spec/template/spec/containers/0/resources/limits/cpu
-      value: 500m
-# cartservice (.NET) cannot start under qemu at all ("Failed to create CoreCLR, 0x8007000E"), so it
-# runs a native arm64 build of the same v0.10.7 source, loaded into the node with `kind load`.
 images:
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
+  newName: gitsize-lab/adservice
+  newTag: v0.10.7-arm64
 - name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
   newName: gitsize-lab/cartservice
+  newTag: v0.10.7-arm64
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
+  newName: gitsize-lab/checkoutservice
+  newTag: v0.10.7-arm64
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice
+  newName: gitsize-lab/currencyservice
+  newTag: v0.10.7-arm64
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice
+  newName: gitsize-lab/emailservice
+  newTag: v0.10.7-arm64
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
+  newName: gitsize-lab/frontend
+  newTag: v0.10.7-arm64
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
+  newName: gitsize-lab/loadgenerator
+  newTag: v0.10.7-arm64
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice
+  newName: gitsize-lab/paymentservice
+  newTag: v0.10.7-arm64
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice
+  newName: gitsize-lab/productcatalogservice
+  newTag: v0.10.7-arm64
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
+  newName: gitsize-lab/recommendationservice
+  newTag: v0.10.7-arm64
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice
+  newName: gitsize-lab/shippingservice
   newTag: v0.10.7-arm64
