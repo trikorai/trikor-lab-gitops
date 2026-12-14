@@ -81,3 +81,9 @@ patches:
     - op: replace
       path: /spec/template/spec/containers/0/resources/limits/cpu
       value: 500m
+# cartservice (.NET) cannot start under qemu at all ("Failed to create CoreCLR, 0x8007000E"), so it
+# runs a native arm64 build of the same v0.10.7 source, loaded into the node with `kind load`.
+images:
+- name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
+  newName: gitsize-lab/cartservice
+  newTag: v0.10.7-arm64

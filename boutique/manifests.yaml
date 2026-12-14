@@ -311,7 +311,7 @@ spec:
       - env:
         - name: REDIS_ADDR
           value: redis-cart:6379
-        image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7
+        image: gitsize-lab/cartservice:v0.10.7-arm64
         livenessProbe:
           failureThreshold: 6
           grpc:
