@@ -4,8 +4,8 @@ The desired state of the `kind-gitsize` lab cluster, used to test `gitsize pr` e
 
 - `boutique/manifests.yaml`: Online Boutique v0.10.7, applied to namespace `boutique`.
   This is the file gitsize should locate and patch.
-- `lab-build/`: how that file was made (upstream manifests + a kustomize overlay).
-  Regenerate with `kubectl kustomize lab-build > boutique/manifests.yaml`.
+- `.lab-build/` (hidden, so gitsize's repo search skips its duplicate manifests): how that file was made (upstream manifests + a kustomize overlay).
+  Regenerate with `kubectl kustomize .lab-build > boutique/manifests.yaml`.
 
 Why the overlay: the v0.10.7 images are amd64-only and run under qemu emulation on Apple
 Silicon (macOS 12, no Rosetta in Docker Desktop). Startup is slow and uses more memory, so:
