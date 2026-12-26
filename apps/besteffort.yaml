@@ -1,0 +1,18 @@
+# Deploys besteffort/ (plain manifests from this repo).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: besteffort
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/trikorai/trikor-lab-gitops.git
+    targetRevision: main
+    path: besteffort
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: besteffort
+  syncPolicy:
+    automated: {}
+    syncOptions: [CreateNamespace=true]
