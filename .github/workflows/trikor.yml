@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - uses: trikorai/trikor@ea5790d
+      - uses: trikorai/trikor@ea5790de1a0fbf0897cb6e74f2e1819370d912a4
         with:
           version: 0.2.2   # the action is not tagged yet; 0.2.2 is the latest release
           paths: besteffort/
