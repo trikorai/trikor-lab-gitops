@@ -10,6 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: {fetch-depth: 0}
-      - uses: trikorai/trikor@v0.3.0
+      - uses: trikorai/trikor@v0.3.2
         with:
           paths: besteffort/
